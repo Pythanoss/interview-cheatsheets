@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎯 Interview Prep — Daily Revision</title>
+<style>
+/* ============ 1. TOKENS ============ */
+:root{
+  --bg:#0d1117; --bg-soft:#161b22; --bg-card:#1c2128; --bg-hi:#22272e;
+  --border:#30363d; --text:#e6edf3; --text-dim:#8b949e;
+  --accent:#2496ED; --accent-2:#39d0d8;
+  --green:#3fb950; --yellow:#d29922; --red:#f85149; --purple:#a371f7;
+  --orange:#f0883e; --pink:#f778ba;
+  --shadow:0 8px 24px rgba(0,0,0,.4);
+  --radius:14px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+[data-theme="light"]{
+  --bg:#f6f8fa; --bg-soft:#ffffff; --bg-card:#ffffff; --bg-hi:#eef2f6;
+  --border:#d0d7de; --text:#1f2328; --text-dim:#59636e;
+  --shadow:0 6px 18px rgba(31,35,40,.10);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--sans);
+  line-height:1.7; font-size:16px; -webkit-font-smoothing:antialiased;
+}
+
+/* ============ 2. LAYOUT ============ */
+.wrap{max-width:1080px;margin:0 auto;padding:48px 24px 100px}
+
+/* ============ 3. HEADER ============ */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:6px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.5px;line-height:1.25}
+h1 .dart{display:inline-block;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-8deg)}}
+.tagline{color:var(--text-dim);font-size:15px;margin-bottom:8px}
+.sub{color:var(--text-dim);font-size:13px;margin-bottom:34px}
+.sub code{
+  font-family:var(--mono);font-size:12px;background:var(--bg-hi);
+  border:1px solid var(--border);border-radius:6px;padding:1px 6px;
+}
+
+.theme-btn{
+  flex:none;padding:7px 12px;border-radius:9px;cursor:pointer;
+  border:1px solid var(--border);background:var(--bg-card);color:var(--text-dim);
+  font-size:12px;font-family:var(--sans);transition:.2s;white-space:nowrap;
+}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ============ 4. SECTION LABELS ============ */
+.nav-title{
+  font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--accent);border-top:1px solid var(--border);
+  padding-top:14px;margin:38px 0 16px;
+}
+.nav-title.dim{color:var(--text-dim)}
+
+/* ============ 5. CARD GRID ============ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+
+.card{
+  display:block;text-decoration:none;color:inherit;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 18px;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card .icon{font-size:30px;line-height:1;display:block;margin-bottom:12px}
+.card .name{font-size:17px;font-weight:700;margin-bottom:4px}
+.card .blurb{font-size:13px;color:var(--text-dim);line-height:1.55}
+
+.card.soon{
+  opacity:.5;cursor:default;background:var(--bg-soft);border-style:dashed;
+}
+.card.soon:hover{transform:none;border-color:var(--border);box-shadow:none}
+.card.soon .icon{filter:grayscale(1)}
+
+/* ============ 6. FOOTER ============ */
+footer{
+  margin-top:52px;padding-top:18px;border-top:1px solid var(--border);
+  font-size:12px;color:var(--text-dim);
+}
+footer a{color:var(--accent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* ============ 7. MOBILE ============ */
+@media (max-width:600px){
+  .wrap{padding:30px 16px 72px}
+  h1{font-size:26px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .card{padding:16px 15px}
+  .top{flex-direction:column;align-items:stretch}
+  .theme-btn{align-self:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <h1><span class="dart">🎯</span> Interview Prep</h1>
+    <button class="theme-btn" id="themeBtn">🌙 Dark mode</button>
+  </div>
+  <p class="tagline">Daily revision. Open a topic, skim the cheatsheet, stay interview-ready.</p>
+  <p class="sub">Each topic is one self-contained page — works offline once loaded. Press <code>/</code> inside a cheatsheet to search it.</p>
+
+  <div class="nav-title">Ready</div>
+  <div class="grid">
+
+    <a class="card" href="docker/docker.html">
+      <span class="icon">🐳</span>
+      <div class="name">Docker</div>
+      <div class="blurb">Images, layers, volumes, networking, Compose, internals.</div>
+    </a>
+
+    <a class="card" href="kubernetes/kubernetes.html">
+      <span class="icon">☸️</span>
+      <div class="name">Kubernetes</div>
+      <div class="blurb">Pods, controllers, services, scheduling, the control plane.</div>
+    </a>
+
+    <a class="card" href="postgresql/postgresql.html">
+      <span class="icon">🐘</span>
+      <div class="name">PostgreSQL / SQL</div>
+      <div class="blurb">Joins, indexes, query plans, transactions, MVCC, tuning.</div>
+    </a>
+
+    <a class="card" href="statistics/statistics.html">
+      <span class="icon">📊</span>
+      <div class="name">Statistics</div>
+      <div class="blurb">Distributions, hypothesis tests, regression, A/B testing.</div>
+    </a>
+
+  </div>
+
+  <div class="nav-title dim">Planned</div>
+  <div class="grid">
+
+    <div class="card soon">
+      <span class="icon">🐧</span>
+      <div class="name">Linux</div>
+      <div class="blurb">Coming soon.</div>
+    </div>
+
+    <div class="card soon">
+      <span class="icon">🌿</span>
+      <div class="name">Git</div>
+      <div class="blurb">Coming soon.</div>
+    </div>
+
+    <div class="card soon">
+      <span class="icon">🏗️</span>
+      <div class="name">System Design</div>
+      <div class="blurb">Coming soon.</div>
+    </div>
+
+    <div class="card soon">
+      <span class="icon">🌐</span>
+      <div class="name">Networking</div>
+      <div class="blurb">Coming soon.</div>
+    </div>
+
+    <div class="card soon">
+      <span class="icon">🔁</span>
+      <div class="name">CI/CD</div>
+      <div class="blurb">Coming soon.</div>
+    </div>
+
+    <div class="card soon">
+      <span class="icon">🐍</span>
+      <div class="name">Python</div>
+      <div class="blurb">Coming soon.</div>
+    </div>
+
+    <div class="card soon">
+      <span class="icon">☁️</span>
+      <div class="name">AWS</div>
+      <div class="blurb">Coming soon.</div>
+    </div>
+
+  </div>
+
+  <footer>
+    New topics follow <a href="CHEATSHEET_GUIDE.md">CHEATSHEET_GUIDE.md</a>. On iPhone or iPad:
+    Share → <strong>Add to Home Screen</strong> for one-tap access.
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  var saved = null;
+  try { saved = localStorage.getItem('interview-hub-theme'); } catch (err) { /* private mode */ }
+  if (saved) root.setAttribute('data-theme', saved);
+
+  function paintThemeBtn() {
+    var dark = root.getAttribute('data-theme') !== 'light';
+    themeBtn.textContent = dark ? '🌙 Dark mode' : '☀️ Light mode';
+  }
+  paintThemeBtn();
+
+  themeBtn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('interview-hub-theme', next); } catch (err) { /* ignore */ }
+    paintThemeBtn();
+  });
+})();
+</script>
+
+</body>
+</html>
